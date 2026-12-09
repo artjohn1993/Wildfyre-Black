@@ -65,10 +65,10 @@ class MainActivity : AppCompatActivity(), GoogleSheetView, AdapterView.OnItemSel
         try {
             supportActionBar?.setDisplayOptions(ActionBar.DISPLAY_SHOW_CUSTOM)
             supportActionBar?.setCustomView(R.layout.custom_action_bar)
-            action_bar_title.setText("PAGEONE Generator")
-            action_bar_subtitle.setText("v.20250124.4")
-                //POG_v.20250124.4
-                //WildFyre black to POG
+            action_bar_title.setText("GA Engagements")
+            action_bar_subtitle.setText("v.20261209.1")
+                //GA_v.20261209.1
+                //WildFyre black to POG to GA Engagements 
         } catch (e: PackageManager.NameNotFoundException) {
             e.printStackTrace()
         }
