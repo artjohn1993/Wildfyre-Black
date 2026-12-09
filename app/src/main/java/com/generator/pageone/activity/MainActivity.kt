@@ -67,7 +67,7 @@ class MainActivity : AppCompatActivity(), GoogleSheetView, AdapterView.OnItemSel
             supportActionBar?.setCustomView(R.layout.custom_action_bar)
             action_bar_title.setText("GA Engagements")
             action_bar_subtitle.setText("v.20261209.1")
-                //GA_v.20261209.1
+                //GA_Engagements_v.20261209.1
                 //WildFyre black to POG to GA Engagements 
         } catch (e: PackageManager.NameNotFoundException) {
             e.printStackTrace()
