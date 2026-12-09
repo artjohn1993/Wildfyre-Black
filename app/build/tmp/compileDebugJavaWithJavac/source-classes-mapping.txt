@@ -1,2 +1,2 @@
-com/generator/pog/BuildConfig.java
- com.generator.pog.BuildConfig
+com/generator/pageone/BuildConfig.java
+ com.generator.pageone.BuildConfig

@@ -1,4 +1,4 @@
-com.generator.pog
+com.generator.pageone
 anim abc_fade_in
 anim abc_fade_out
 anim abc_grow_fade_in_from_bottom
@@ -891,7 +891,6 @@ color mtrl_textinput_focused_box_stroke_color
 color mtrl_textinput_hovered_box_stroke_color
 color notification_action_color_filter
 color notification_icon_bg_color
-color notification_material_background_media_default_color
 color primary_dark_material_dark
 color primary_dark_material_light
 color primary_material_dark
@@ -1248,10 +1247,6 @@ dimen notification_small_icon_size_as_large
 dimen notification_subtext_size
 dimen notification_top_pad
 dimen notification_top_pad_large_text
-dimen subtitle_corner_radius
-dimen subtitle_outline_width
-dimen subtitle_shadow_offset
-dimen subtitle_shadow_radius
 dimen test_mtrl_calendar_day_cornerSize
 dimen tooltip_corner_radius
 dimen tooltip_horizontal_padding
@@ -1358,6 +1353,7 @@ drawable btn_radio_off_mtrl
 drawable btn_radio_off_to_on_mtrl_animation
 drawable btn_radio_on_mtrl
 drawable btn_radio_on_to_off_mtrl_animation
+drawable corner_line_background
 drawable design_bottom_navigation_item_background
 drawable design_fab_background
 drawable design_ic_visibility
@@ -1368,6 +1364,7 @@ drawable ic_baseline_add_24
 drawable ic_baseline_delete_24
 drawable ic_calendar_black_24dp
 drawable ic_clear_black_24dp
+drawable ic_dropdown
 drawable ic_edit_black_24dp
 drawable ic_keyboard_arrow_left_black_24dp
 drawable ic_keyboard_arrow_right_black_24dp
@@ -1453,7 +1450,6 @@ id accessibility_custom_action_6
 id accessibility_custom_action_7
 id accessibility_custom_action_8
 id accessibility_custom_action_9
-id action0
 id action_bar
 id action_bar_activity_content
 id action_bar_container
@@ -1474,7 +1470,6 @@ id action_text
 id actions
 id activity_chooser_view_content
 id add
-id addBtn
 id addURL
 id addUrlEditTxt
 id alertTitle
@@ -1491,7 +1486,6 @@ id bottom
 id buttonPanel
 id cancelBtn
 id cancelDialog
-id cancel_action
 id cancel_button
 id center
 id center_horizontal
@@ -1529,12 +1523,12 @@ id dialog_button
 id dimensions
 id direct
 id disableHome
+id downloadText
 id downloadingCon
 id downloadingUrlTxt
 id dropdown_menu
 id edit_query
 id end
-id end_padder
 id enterAlways
 id enterAlwaysCollapsed
 id exitUntilCollapsed
@@ -1553,6 +1547,8 @@ id forever
 id ghost_view
 id ghost_view_holder
 id gone
+id googleSheetID
+id googleSheetNameSpinner
 id group_divider
 id groups
 id hideable
@@ -1574,7 +1570,6 @@ id line3
 id listMode
 id list_item
 id masked
-id media_actions
 id message
 id middle
 id mini
@@ -1657,6 +1652,7 @@ id search_src_text
 id search_voice_btn
 id select_dialog_listview
 id selected
+id sheetNameCon
 id shortcut
 id showCustom
 id showHome
@@ -1678,7 +1674,6 @@ id src_in
 id src_over
 id standard
 id start
-id status_bar_latest_event_content
 id stretch
 id submenuarrow
 id submit_area
@@ -1847,17 +1842,8 @@ layout mtrl_picker_text_input_date
 layout mtrl_picker_text_input_date_range
 layout notification_action
 layout notification_action_tombstone
-layout notification_media_action
-layout notification_media_cancel_action
-layout notification_template_big_media
-layout notification_template_big_media_custom
-layout notification_template_big_media_narrow
-layout notification_template_big_media_narrow_custom
 layout notification_template_custom_big
 layout notification_template_icon_group
-layout notification_template_lines_media
-layout notification_template_media
-layout notification_template_media_custom
 layout notification_template_part_chronometer
 layout notification_template_part_time
 layout select_dialog_item_material
@@ -1880,7 +1866,6 @@ layout time_picker
 layout webview_dialog
 mipmap ic_launcher
 mipmap ic_launcher_round
-mipmap ic_logo
 plurals mtrl_badge_content_description
 string abc_action_bar_home_description
 string abc_action_bar_up_description
@@ -2307,14 +2292,9 @@ style TextAppearance_AppCompat_Widget_Switch
 style TextAppearance_AppCompat_Widget_TextView_SpinnerItem
 style TextAppearance_Compat_Notification
 style TextAppearance_Compat_Notification_Info
-style TextAppearance_Compat_Notification_Info_Media
 style TextAppearance_Compat_Notification_Line2
-style TextAppearance_Compat_Notification_Line2_Media
-style TextAppearance_Compat_Notification_Media
 style TextAppearance_Compat_Notification_Time
-style TextAppearance_Compat_Notification_Time_Media
 style TextAppearance_Compat_Notification_Title
-style TextAppearance_Compat_Notification_Title_Media
 style TextAppearance_Design_CollapsingToolbar_Expanded
 style TextAppearance_Design_Counter
 style TextAppearance_Design_Counter_Overflow

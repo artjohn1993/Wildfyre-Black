@@ -1,27 +1,29 @@
 {
     "logs": [
         {
-            "outputFile": "/Users/tadashi/Documents/Android/Page One Generator(v013122)/app/build/intermediates/incremental/mergeDebugResources/merged.dir/values-night-v8/values-night-v8.xml",
+            "outputFile": "/Users/aws/Documents/GitHub/Wildfyre-Black/app/build/intermediates/incremental/mergeDebugResources/merged.dir/values-night-v8/values-night-v8.xml",
             "map": [
                 {
-                    "source": "/Users/tadashi/.gradle/caches/transforms-2/files-2.1/47198e266b8251fb09edc62d01704c33/appcompat-1.1.0/res/values-night-v8/values-night-v8.xml",
+                    "source": "/Users/aws/Documents/GitHub/Wildfyre-Black/app/src/main/res/values-night/themes.xml",
                     "from": {
-                        "startLines": "2,3,4,5,6,7,8,9",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,125,209,293,389,491,593,687",
-                        "endColumns": "69,83,83,95,101,101,93,88",
-                        "endOffsets": "120,204,288,384,486,588,682,771"
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "100",
+                        "endLines": "14",
+                        "endColumns": "12",
+                        "endOffsets": "818"
                     },
                     "to": {
-                        "startLines": "2,3,4,5,6,7,8,38",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "100,170,254,338,434,536,638,3315",
-                        "endColumns": "69,83,83,95,101,101,93,88",
-                        "endOffsets": "165,249,333,429,531,633,727,3399"
+                        "startLines": "25",
+                        "startColumns": "4",
+                        "startOffsets": "2594",
+                        "endLines": "37",
+                        "endColumns": "12",
+                        "endOffsets": "3310"
                     }
                 },
                 {
-                    "source": "/Users/tadashi/.gradle/caches/transforms-2/files-2.1/a16ffb9e4e8dfb279d6f702d8b6d0ef4/material-1.1.0/res/values-night-v8/values-night-v8.xml",
+                    "source": "/Users/aws/.gradle/caches/transforms-2/files-2.1/a16ffb9e4e8dfb279d6f702d8b6d0ef4/material-1.1.0/res/values-night-v8/values-night-v8.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -38,22 +40,20 @@
                     }
                 },
                 {
-                    "source": "/Users/tadashi/Documents/Android/Page One Generator(v013122)/app/src/main/res/values-night/themes.xml",
+                    "source": "/Users/aws/.gradle/caches/transforms-2/files-2.1/47198e266b8251fb09edc62d01704c33/appcompat-1.1.0/res/values-night-v8/values-night-v8.xml",
                     "from": {
-                        "startLines": "2",
-                        "startColumns": "4",
-                        "startOffsets": "100",
-                        "endLines": "14",
-                        "endColumns": "12",
-                        "endOffsets": "818"
+                        "startLines": "2,3,4,5,6,7,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,125,209,293,389,491,593,687",
+                        "endColumns": "69,83,83,95,101,101,93,88",
+                        "endOffsets": "120,204,288,384,486,588,682,771"
                     },
                     "to": {
-                        "startLines": "25",
-                        "startColumns": "4",
-                        "startOffsets": "2594",
-                        "endLines": "37",
-                        "endColumns": "12",
-                        "endOffsets": "3310"
+                        "startLines": "2,3,4,5,6,7,8,38",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "100,170,254,338,434,536,638,3315",
+                        "endColumns": "69,83,83,95,101,101,93,88",
+                        "endOffsets": "165,249,333,429,531,633,727,3399"
                     }
                 }
             ]
