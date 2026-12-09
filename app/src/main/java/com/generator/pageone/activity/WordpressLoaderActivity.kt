@@ -7,10 +7,13 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.Handler
+import android.os.Looper
+import android.util.Log
 import android.view.MenuItem
 import android.view.View
 import android.view.WindowManager
 import android.webkit.WebStorage
+import android.webkit.WebView
 import android.widget.LinearLayout
 import androidx.annotation.RequiresApi
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -34,6 +37,7 @@ import kotlinx.android.synthetic.main.activity_wordpress_loader.*
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
+import kotlin.random.Random
 
 class WordpressLoaderActivity : AppCompatActivity(), com.generator.pageone.presenter.WordpressView {
 
@@ -52,6 +56,9 @@ class WordpressLoaderActivity : AppCompatActivity(), com.generator.pageone.prese
     lateinit var sheetSetting : GoogleSheet.Settings
 
     private var compositeDisposable: CompositeDisposable = CompositeDisposable()
+    private val scrollHandler = Handler(Looper.getMainLooper())
+    private var activeWebView: WebView? = null
+    private var scrollingStarted = false
     private val apiServer by lazy {
         WordpressApi.create(this)
     }
@@ -61,11 +68,7 @@ class WordpressLoaderActivity : AppCompatActivity(), com.generator.pageone.prese
 
         @RequiresApi(Build.VERSION_CODES.N)
         override fun onFinish() {
-            WebStorage.getInstance().deleteAllData()
-            android.webkit.CookieManager.getInstance().removeAllCookies(null)
-            android.webkit.CookieManager.getInstance().flush()
-            removeRecyclerView()
-            displayWordpress()
+            activeWebView?.let { scrollBeforeNextPage(it) }
         }
     }
 
@@ -101,6 +104,9 @@ class WordpressLoaderActivity : AppCompatActivity(), com.generator.pageone.prese
     }
 
     override fun onDestroy() {
+        timer.cancel()
+        scrollHandler.removeCallbacksAndMessages(null)
+        activeWebView = null
         super.onDestroy()
     }
 
@@ -332,7 +338,15 @@ class WordpressLoaderActivity : AppCompatActivity(), com.generator.pageone.prese
     @RequiresApi(Build.VERSION_CODES.N)
     @Subscribe(threadMode = ThreadMode.MAIN)
     fun onUrlLoadedEvent(event: UrlLoadedEvent) {
+        if (scrollingStarted && activeWebView != null) return
         timer.cancel()
+        scrollHandler.removeCallbacksAndMessages(null)
+        activeWebView = null
+        advanceToNextPage()
+    }
+
+    @RequiresApi(Build.VERSION_CODES.N)
+    private fun advanceToNextPage() {
         WebStorage.getInstance().deleteAllData()
         android.webkit.CookieManager.getInstance().removeAllCookies(null)
         android.webkit.CookieManager.getInstance().flush()
@@ -342,6 +356,74 @@ class WordpressLoaderActivity : AppCompatActivity(), com.generator.pageone.prese
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     fun onTimerEvent(event: TimerEvent) {
-        timer.start()
+        if (event.view == activeWebView && scrollingStarted) return
+        if (event.pageFinished) {
+            if (event.view == activeWebView && !scrollingStarted) {
+                timer.cancel()
+                scrollBeforeNextPage(event.view)
+            }
+        } else {
+            timer.cancel()
+            scrollHandler.removeCallbacksAndMessages(null)
+            activeWebView = event.view
+            scrollingStarted = false
+            timer.start()
+        }
+    }
+
+    private fun scrollBeforeNextPage(view: WebView) {
+        if (scrollingStarted) return
+        scrollingStarted = true
+        scrollHandler.postDelayed({
+            view.pageDown(false)
+        }, 500)
+        scrollHandler.postDelayed({
+            view.pageUp(false)
+        }, 2500)
+        val clickDelay = if (Random.nextBoolean()) 1750L else 3750L
+        scrollHandler.postDelayed({
+            clickRandomElement(view)
+        }, clickDelay)
+        scrollHandler.postDelayed({
+            activeWebView = null
+            advanceToNextPage()
+        }, Random.nextLong(5000, 10001))
+    }
+
+    private fun clickRandomElement(view: WebView) {
+        view.evaluateJavascript(
+            """
+            (function() {
+                var candidates = Array.prototype.filter.call(
+                    document.querySelectorAll('a[href], button, input[type="button"], input[type="submit"], [role="button"], [role="link"]'),
+                    function(element) {
+                        var rect = element.getBoundingClientRect();
+                        var style = window.getComputedStyle(element);
+                        var left = Math.max(0, rect.left);
+                        var right = Math.min(window.innerWidth, rect.right);
+                        var top = Math.max(0, rect.top);
+                        var bottom = Math.min(window.innerHeight, rect.bottom);
+                        if (element.disabled || element.getAttribute('aria-disabled') === 'true' ||
+                            style.visibility !== 'visible' || style.display === 'none' ||
+                            style.pointerEvents === 'none' || left >= right || top >= bottom) {
+                            return false;
+                        }
+                        var hit = document.elementFromPoint((left + right) / 2, (top + bottom) / 2);
+                        return hit === element || element.contains(hit);
+                    }
+                );
+                var target = candidates.length
+                    ? candidates[Math.floor(Math.random() * candidates.length)]
+                    : document.elementFromPoint(Math.random() * window.innerWidth, Math.random() * window.innerHeight);
+                if (!target) return false;
+                target.click();
+                return true;
+            })();
+            """.trimIndent()
+        ) { result ->
+            if (result != "true") {
+                Log.w("WordpressLoader", "Random page click was not confirmed: $result")
+            }
+        }
     }
 }

@@ -1,4 +1,5 @@
 package com.generator.pageone.events
 
-class TimerEvent {
-}
+import android.webkit.WebView
+
+class TimerEvent(val view: WebView, val pageFinished: Boolean = false)

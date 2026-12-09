@@ -80,8 +80,8 @@ class LoaderAdapter(var activity: Activity, var data: MutableList<Wordpress.Resu
 
         override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
             super.onPageStarted(view, url, favicon)
-            if (url != "about:blank") {
-                EventBus.getDefault().post(TimerEvent())
+            if (view != null && url != "about:blank") {
+                EventBus.getDefault().post(TimerEvent(view))
             }
         }
 
@@ -93,6 +93,8 @@ class LoaderAdapter(var activity: Activity, var data: MutableList<Wordpress.Resu
             view.clearSslPreferences()
             if (url == "about:blank") {
                 EventBus.getDefault().post(UrlLoadedEvent())
+            } else if (url == view.url) {
+                EventBus.getDefault().post(TimerEvent(view, pageFinished = true))
             }
         }
 
